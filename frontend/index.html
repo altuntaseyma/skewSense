@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/logo2.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description"
+    content="SkewSense — Dağıtık büyük veri sistemlerinde veri çarpıklığı analizi ve AI destekli partition stratejisi önerisi" />
+  <title>SkewSense | Data Skew Analyzer</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Manrope:wght@700;800&family=Space+Grotesk:wght@400;500;700&display=swap"
+    rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap"
+    rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "surface-bright": "#FFFFFF",
+            "on-tertiary-container": "#002113",
+            "on-error-container": "#410002",
+            "on-secondary-container": "#102000",
+            "tertiary-fixed-dim": "#4edea3",
+            "error-container": "#FFDAD6",
+            "inverse-primary": "#95d3ba",
+            "on-background": "#152031",
+            "background": "#F2F4F7",
+            "surface-variant": "#E0E2E5",
+            "primary-fixed-dim": "#95d3ba",
+            "surface-container-high": "rgba(255, 255, 255, 0.65)",
+            "tertiary-container": "#6FFBBE",
+            "on-primary": "#FFFFFF",
+            "primary-container": "#B0F0D6",
+            "tertiary-fixed": "#6ffbbe",
+            "tertiary": "#006C4B",
+            "surface-container-highest": "#E2E8F0",
+            "on-secondary": "#FFFFFF",
+            "surface": "#F2F4F7",
+            "surface-container": "rgba(241, 245, 249, 0.4)",
+            "error": "#BA1A1A",
+            "primary": "#006C4B",
+            "outline-variant": "#C4C7C5",
+            "secondary-fixed-dim": "#91db2a",
+            "outline": "#747775",
+            "secondary-fixed": "#acf847",
+            "surface-container-lowest": "#FFFFFF",
+            "primary-fixed": "#b0f0d6",
+            "on-primary-fixed-variant": "#00513B",
+            "on-tertiary": "#FFFFFF",
+            "on-primary-container": "#002117",
+            "surface-dim": "#D8E3FB",
+            "inverse-on-surface": "#F8FAFC",
+            "secondary-container": "#D2E9B2",
+            "on-error": "#FFFFFF",
+            "on-secondary-fixed-variant": "#304f00",
+            "on-tertiary-fixed": "#002113",
+            "secondary": "#4E6700",
+            "surface-container-low": "#F8FAFC",
+            "on-secondary-fixed": "#102000",
+            "inverse-surface": "#152031",
+            "on-tertiary-fixed-variant": "#005236",
+            "surface-tint": "#006C4B",
+            "on-surface": "#152031",
+            "on-surface-variant": "#44474E",
+            "on-primary-fixed": "#002117"
+          },
+          fontFamily: {
+            "headline": ["Manrope"],
+            "body": ["Inter"],
+            "label": ["Space Grotesk"]
+          },
+          borderRadius: { "DEFAULT": "0.125rem", "lg": "0.25rem", "xl": "0.5rem", "full": "0.75rem" },
+          animation: {
+            'float': 'float 20s infinite linear',
+            'pulse-slow': 'pulse 8s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+          },
+          keyframes: {
+            float: {
+              '0%': { transform: 'translate(0, 0) scale(1)' },
+              '33%': { transform: 'translate(10vw, 15vh) scale(1.1)' },
+              '66%': { transform: 'translate(-5vw, 25vh) scale(0.9)' },
+              '100%': { transform: 'translate(0, 0) scale(1)' },
+            }
+          }
+        },
+      },
+    }
+  </script>
+</head>
+
+<body
+  class="mesh-bg text-on-surface font-body min-h-screen flex flex-col selection:bg-secondary-container selection:text-on-secondary-container relative overflow-x-hidden">
+  <div id="root"></div>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+
+</html>
