@@ -6,6 +6,9 @@ SkewSense - Decision Tree Model Training Script
 import os
 import pickle
 import numpy as np
+from sklearn.base import clone
+from sklearn.metrics import confusion_matrix
+from sklearn.model_selection import StratifiedKFold, cross_val_predict, cross_val_score
 from sklearn.tree import DecisionTreeClassifier, DecisionTreeRegressor, export_text
 
 
@@ -134,6 +137,40 @@ X_strategy = np.array(X_strategy)
 y_strategy = np.array(y_strategy)
 X_partition = np.array(X_partition)
 y_partition = np.array(y_partition)
+
+
+# ==============================
+# 2a. Strateji modeli: 5-katlı çapraz doğrulama (küçük örneklem → yüksek fold varyansı)
+# ==============================
+_cv = StratifiedKFold(n_splits=5, shuffle=True, random_state=42)
+_strategy_template = DecisionTreeClassifier(
+    max_depth=4,
+    random_state=42,
+    min_samples_leaf=2,
+)
+_cv_scores = cross_val_score(
+    clone(_strategy_template),
+    X_strategy,
+    y_strategy,
+    cv=_cv,
+    scoring="accuracy",
+)
+_cv_mean_pct = _cv_scores.mean() * 100
+_cv_std_pct = _cv_scores.std() * 100
+_y_oof = cross_val_predict(
+    clone(_strategy_template),
+    X_strategy,
+    y_strategy,
+    cv=_cv,
+)
+_cm = confusion_matrix(y_strategy, _y_oof, labels=[0, 1, 2])
+_fold_pcts = [round(float(s) * 100, 1) for s in _cv_scores]
+print(
+    "📈 Strateji modeli 5-fold CV ortalama doğruluk:",
+    f"{_cv_mean_pct:.1f}% (std: {_cv_std_pct:.1f} pp, kat başı: {_fold_pcts})",
+)
+print("📈 OOF karmaşıklık matrisi [satır=gerçek, sütun=tahmin], sıra: hash, range, custom_salting:")
+print(_cm)
 
 
 # ==============================
